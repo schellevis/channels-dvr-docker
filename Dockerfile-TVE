@@ -1,0 +1,13 @@
+FROM alpine:latest
+RUN apk add --no-cache --update curl tzdata chromium xvfb tini && rm -rf /var/cache/apk/*
+RUN mkdir -p /channels-dvr/data /data
+
+COPY extract-version.sh /usr/local/bin/extract-version.sh
+RUN chmod +x /usr/local/bin/extract-version.sh && \
+        /usr/local/bin/extract-version.sh && \
+        rm /usr/local/bin/extract-version.sh
+
+COPY run.sh run.sh
+VOLUME ["/channels-dvr"]
+ENTRYPOINT ["/sbin/tini", "--"]
+CMD ./run.sh
