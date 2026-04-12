@@ -1,8 +1,8 @@
-name: Monthly image rebuild
+name: Weekly image rebuild
 
 on:
   schedule:
-    - cron: '0 3 1 * *'  # eerste dag van de maand om 03:00 UTC
+    - cron: '0 3 * * 1'  # elke maandag om 03:00 UTC
   workflow_dispatch:       # ook handmatig te starten
 
 jobs:
