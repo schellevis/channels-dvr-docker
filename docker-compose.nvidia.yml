@@ -1,0 +1,26 @@
+# Channels DVR — Nvidia image (GPU transcoding via CUDA)
+# Requires the Nvidia Container Toolkit on the host:
+# https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html
+#
+# Paste this into Portainer as a stack, or run with: docker compose -f docker-compose.nvidia.yml up -d
+
+services:
+  channels-dvr:
+    image: ghcr.io/schellevis/channels-dvr:nvidia
+    restart: unless-stopped
+    network_mode: host          # required for tuner autodiscovery on the LAN
+    volumes:
+      - channels-dvr:/channels-dvr
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    # environment:
+    #   CHANNELS_PORT: 8089     # change the port (default: 8089)
+    #   CHANNELS_HOST: 0.0.0.0  # bind to a specific IP address
+
+volumes:
+  channels-dvr:
