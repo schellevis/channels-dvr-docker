@@ -1,16 +1,16 @@
 ### channels-dvr-docker
 
-Docker images voor [Channels DVR Server](https://getchannels.com/dvr/). De images zijn beschikbaar via GitHub Container Registry (GHCR).
+Docker images for [Channels DVR Server](https://getchannels.com/dvr/). Images are published to GitHub Container Registry (GHCR).
 
-## Beschikbare images
+## Available images
 
-| Image | Platformen | Omschrijving |
+| Image | Platforms | Description |
 |---|---|---|
-| `ghcr.io/schellevis/channels-dvr:latest` | amd64, arm64, arm/v7, arm | Standaard image (Alpine) |
-| `ghcr.io/schellevis/channels-dvr:tve` | amd64, arm64 | Met Chromium voor TV Everywhere |
-| `ghcr.io/schellevis/channels-dvr:nvidia` | amd64 | Met Nvidia CUDA voor GPU transcoding |
+| `ghcr.io/schellevis/channels-dvr:latest` | amd64, arm64, arm/v7, arm | Standard image (Alpine) |
+| `ghcr.io/schellevis/channels-dvr:tve` | amd64, arm64 | With Chromium for TV Everywhere |
+| `ghcr.io/schellevis/channels-dvr:nvidia` | amd64 | With Nvidia CUDA for GPU transcoding |
 
-## Gebruik
+## Usage
 
 ```yaml
 services:
@@ -22,23 +22,23 @@ services:
       - /path/to/data:/channels-dvr
 ```
 
-### Omgevingsvariabelen
+### Environment variables
 
-| Variabele | Omschrijving |
+| Variable | Description |
 |---|---|
-| `CHANNELS_HOST` | Bind aan een specifiek IP-adres |
-| `CHANNELS_PORT` | Poort (standaard: 8089) |
+| `CHANNELS_HOST` | Bind to a specific IP address |
+| `CHANNELS_PORT` | Port (default: 8089) |
 
-## Hoe het werkt
+## How it works
 
-De Docker image bevat alleen Alpine Linux met `curl`, `tzdata` en `tini`. De Channels DVR binary zelf wordt **niet** meegeleverd in de image — bij de eerste opstart downloadt de container automatisch de nieuwste binary van `getchannels.com`. De binary wordt opgeslagen in het gemounte volume, zodat hij bij een herstart niet opnieuw gedownload hoeft te worden.
+The Docker image contains only Alpine Linux with `curl`, `tzdata` and `tini`. The Channels DVR binary itself is **not included** in the image — on first startup the container automatically downloads the latest binary from `getchannels.com`. The binary is stored in the mounted volume so it does not need to be re-downloaded on subsequent restarts.
 
-Om Channels DVR bij te werken: verwijder `/channels-dvr/latest/` uit het volume en herstart de container.
+To update Channels DVR: remove `/channels-dvr/latest/` from the volume and restart the container.
 
-## Zelf bouwen
+## Building locally
 
 ```sh
-# Standaard image
+# Standard image
 make docker-upload
 
 # TVE image
@@ -48,6 +48,6 @@ make docker-upload-tve
 make docker-upload-nvidia
 ```
 
-## Automatische rebuilds
+## Automatic rebuilds
 
-De images worden automatisch maandelijks opnieuw gebouwd (zonder cache) via GitHub Actions. Hierdoor worden Alpine base image updates en security patches voor systeempakketten automatisch meegenomen.
+Images are automatically rebuilt monthly (no cache) via GitHub Actions. This ensures Alpine base image updates and security patches for system packages are picked up. A smoke test verifies the Channels DVR binary can be downloaded successfully before publishing.
