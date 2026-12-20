@@ -16,7 +16,7 @@ Docker images for [Channels DVR Server](https://getchannels.com/dvr/). The image
 | `run.sh` | Entrypoint script — downloads binary on first run, then starts it |
 | `extract-version.sh` | Used in TVE build to pin a Chromium version |
 | `Makefile` | Build and push targets |
-| `.github/workflows/monthly-rebuild.yml` | Scheduled monthly rebuild via GitHub Actions |
+| `.github/workflows/weekly-rebuild.yml` | Scheduled weekly rebuild via GitHub Actions |
 
 ## Build commands
 
@@ -41,5 +41,5 @@ Publishing uses the built-in `GITHUB_TOKEN` — no extra secrets needed.
 ## Key design decisions
 
 - **No binary in image**: Channels DVR is proprietary; the image only contains the Alpine OS + system tools. The binary lives in the Docker volume.
-- **`alpine:latest`**: Intentionally unpinned so monthly rebuilds pick up the newest Alpine point release and package security patches.
-- **`--no-cache` rebuilds**: The monthly GitHub Actions workflow always builds without cache to ensure fresh base images and packages.
+- **`alpine:latest`**: Intentionally unpinned so weekly rebuilds pick up the newest Alpine point release and package security patches.
+- **`--no-cache` rebuilds**: The weekly GitHub Actions workflow always builds without cache to ensure fresh base images and packages.

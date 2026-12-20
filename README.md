@@ -50,4 +50,4 @@ make docker-upload-nvidia
 
 ## Automatic rebuilds
 
-Images are automatically rebuilt monthly (no cache) via GitHub Actions. This ensures Alpine base image updates and security patches for system packages are picked up. A smoke test verifies the Channels DVR binary can be downloaded successfully before publishing.
+Images are automatically rebuilt weekly (no cache) via GitHub Actions. This ensures Alpine base image updates and security patches for system packages are picked up. A smoke test verifies the Channels DVR binary can be downloaded successfully before publishing.
